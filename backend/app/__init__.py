@@ -1,0 +1,1 @@
+"""Fundi FastAPI application package."""

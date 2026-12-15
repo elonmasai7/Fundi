@@ -1,0 +1,1715 @@
+{
+  "TEST_EMPTY": {
+    "region": "TE",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "TEST_TIE": {
+    "region": "TT",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [
+      {
+        "id": "zeta",
+        "name": "Zeta Repair",
+        "kind": "Repair",
+        "lat": 0.0,
+        "lng": 1.0,
+        "accepts": [
+          "smartphone"
+        ]
+      },
+      {
+        "id": "alpha",
+        "name": "Alpha Repair",
+        "kind": "Refurbish",
+        "lat": 0.0,
+        "lng": -1.0,
+        "accepts": [
+          "smartphone"
+        ]
+      },
+      {
+        "id": "beta",
+        "name": "Beta Repair",
+        "kind": "Repair",
+        "lat": 1.0,
+        "lng": 0.0,
+        "accepts": [
+          "smartphone"
+        ]
+      },
+      {
+        "id": "gamma",
+        "name": "Gamma Repair",
+        "kind": "Repair",
+        "lat": -1.0,
+        "lng": 0.0,
+        "accepts": [
+          "smartphone"
+        ]
+      },
+      {
+        "id": "ignore",
+        "name": "Recycler",
+        "kind": "Recycler",
+        "lat": 0.0,
+        "lng": 0.0,
+        "accepts": [
+          "smartphone"
+        ]
+      }
+    ],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "TEST_HAZARD": {
+    "region": "TH",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [
+      {
+        "id": "haz-a",
+        "name": "Hazard Route A",
+        "kind": "Hazardous",
+        "lat": -1.0,
+        "lng": 0.0,
+        "accepts": [
+          "smartphone"
+        ]
+      },
+      {
+        "id": "haz-b",
+        "name": "Hazard Route B",
+        "kind": "Hazardous",
+        "lat": 1.0,
+        "lng": 0.0,
+        "accepts": [
+          "smartphone"
+        ]
+      }
+    ],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "TEST_OVERFLOW": {
+    "region": "TO",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 9223372036854775807,
+        "parts_minor": 9223372036854775807,
+        "scrap_minor": 9223372036854775807
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 10000,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_DUPLICATE_PRICE": {
+    "region": "IV",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      },
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      }
+    ],
+    "partners": [],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_NEGATIVE_PRICE": {
+    "region": "IV",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": -1,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_DUPLICATE_PARTNER": {
+    "region": "IV",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [
+      {
+        "id": "dup",
+        "name": "A",
+        "kind": "Repair",
+        "lat": 0,
+        "lng": 0,
+        "accepts": [
+          "smartphone"
+        ]
+      },
+      {
+        "id": "dup",
+        "name": "B",
+        "kind": "Repair",
+        "lat": 0,
+        "lng": 0,
+        "accepts": [
+          "smartphone"
+        ]
+      }
+    ],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_PARTNER_COORDS": {
+    "region": "IV",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [
+      {
+        "id": "bad",
+        "name": "Bad",
+        "kind": "Repair",
+        "lat": 91,
+        "lng": 0,
+        "accepts": [
+          "smartphone"
+        ]
+      }
+    ],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_BP": {
+    "region": "IV",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [],
+    "rules": {
+      "min_confidence_bp": 10001,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_CURRENCY": {
+    "region": "IV",
+    "version": 1,
+    "currency": "KESX",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_LOCALE": {
+    "region": "IV",
+    "version": 1,
+    "currency": "KES",
+    "locale": "_bad",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_DUPLICATE_HAZARD": {
+    "region": "IV",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "x",
+        "x"
+      ]
+    }
+  },
+  "INVALID_DUPLICATE_ACCEPTS": {
+    "region": "IV",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [
+      {
+        "id": "p",
+        "name": "P",
+        "kind": "Repair",
+        "lat": 0,
+        "lng": 0,
+        "accepts": [
+          "smartphone",
+          "smartphone"
+        ]
+      }
+    ],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_DATA_STATUS": {
+    "region": "IV",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "unknown",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_PACK_SHAPE": null,
+  "INVALID_REGION": {
+    "region": "x",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_VERSION": {
+    "region": "IX",
+    "version": 0,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_COLLECTIONS": {
+    "region": "IX",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": "bad",
+    "partners": [],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_PRICE_SHAPE": {
+    "region": "IX",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      "bad"
+    ],
+    "partners": [],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_PARTNER_ID": {
+    "region": "IX",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [
+      {
+        "id": "",
+        "name": "P",
+        "kind": "Repair",
+        "lat": 0,
+        "lng": 0,
+        "accepts": [
+          "smartphone"
+        ]
+      }
+    ],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_PARTNER_NAME": {
+    "region": "IX",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [
+      {
+        "id": "p",
+        "name": "",
+        "kind": "Repair",
+        "lat": 0,
+        "lng": 0,
+        "accepts": [
+          "smartphone"
+        ]
+      }
+    ],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_PARTNER_KIND": {
+    "region": "IX",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [
+      {
+        "id": "p",
+        "name": "P",
+        "kind": "Collector",
+        "lat": 0,
+        "lng": 0,
+        "accepts": [
+          "smartphone"
+        ]
+      }
+    ],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_PARTNER_ACCEPTS": {
+    "region": "IX",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [
+      {
+        "id": "p",
+        "name": "P",
+        "kind": "Repair",
+        "lat": 0,
+        "lng": 0,
+        "accepts": "smartphone"
+      }
+    ],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  },
+  "INVALID_RULES_SHAPE": {
+    "region": "IX",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [],
+    "rules": []
+  },
+  "INVALID_HAZARD_CLASSES": {
+    "region": "IX",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": "battery_pack"
+    }
+  },
+  "INVALID_PARTNER_SHAPE": {
+    "region": "IP",
+    "version": 1,
+    "currency": "KES",
+    "locale": "en-KE",
+    "data_status": "illustrative",
+    "prices": [
+      {
+        "class_id": "smartphone",
+        "resale_minor": 850000,
+        "parts_minor": 220000,
+        "scrap_minor": 15000
+      },
+      {
+        "class_id": "laptop",
+        "resale_minor": 4200000,
+        "parts_minor": 1250000,
+        "scrap_minor": 90000
+      },
+      {
+        "class_id": "tablet",
+        "resale_minor": 1600000,
+        "parts_minor": 480000,
+        "scrap_minor": 30000
+      },
+      {
+        "class_id": "router",
+        "resale_minor": 700000,
+        "parts_minor": 180000,
+        "scrap_minor": 12000
+      },
+      {
+        "class_id": "charger",
+        "resale_minor": 120000,
+        "parts_minor": 30000,
+        "scrap_minor": 2000
+      },
+      {
+        "class_id": "tv_board",
+        "resale_minor": 650000,
+        "parts_minor": 250000,
+        "scrap_minor": 55000
+      },
+      {
+        "class_id": "battery_pack",
+        "resale_minor": 400000,
+        "parts_minor": 80000,
+        "scrap_minor": 0
+      },
+      {
+        "class_id": "small_appliance",
+        "resale_minor": 900000,
+        "parts_minor": 260000,
+        "scrap_minor": 40000
+      }
+    ],
+    "partners": [
+      "not-an-object"
+    ],
+    "rules": {
+      "min_confidence_bp": 6500,
+      "swell_threshold_bp": 7000,
+      "repair_value_factor_bp": 5500,
+      "extra_hazard_classes": [
+        "battery_pack"
+      ]
+    }
+  }
+}

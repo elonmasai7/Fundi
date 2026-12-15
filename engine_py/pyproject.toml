@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools==75.6.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fundi-engine"
+version = "1.0.0"
+description = "Pure Python reference implementation of the Fundi disposition engine"
+requires-python = ">=3.11,<3.14"
+
+[tool.setuptools.packages.find]
+include = ["fundi_engine*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true

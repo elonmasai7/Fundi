@@ -1,0 +1,20 @@
+# Initial detector classes and their WEEE grouping. Class order is model output order.
+names:
+  - smartphone
+  - laptop
+  - tablet
+  - router
+  - charger
+  - tv_board
+  - battery_pack
+  - small_appliance
+
+categories:
+  smartphone: IT_Telecom
+  laptop: IT_Telecom
+  tablet: IT_Telecom
+  router: IT_Telecom
+  charger: ElectricalAccessories
+  tv_board: ConsumerEquipment
+  battery_pack: Batteries
+  small_appliance: SmallEquipment

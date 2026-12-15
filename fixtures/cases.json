@@ -1,0 +1,1412 @@
+{
+  "cases": [
+    {
+      "name": "powers_on_repair",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Repair",
+        "value_minor": 420750,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "RepairBeatsParts",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "minor_fault_repair",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "MinorFault",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Repair",
+        "value_minor": 420750,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "RepairBeatsParts",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "dead_parts",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "Dead",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "HarvestParts",
+        "value_minor": 198000,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "PartsBeatScrap",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "damaged_metal",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "Damaged",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "MetalRecovery",
+        "value_minor": 13500,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "SafeMetalRecovery",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "swelling_exact_threshold",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 0,
+        "swollen_battery_bp": 7000,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Hazardous",
+        "value_minor": 0,
+        "currency": "KES",
+        "hazards": [
+          "SwollenLithiumBattery"
+        ],
+        "reason": "BatterySwelling",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "swelling_above_threshold",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 0,
+        "swollen_battery_bp": 9999,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Hazardous",
+        "value_minor": 0,
+        "currency": "KES",
+        "hazards": [
+          "SwollenLithiumBattery"
+        ],
+        "reason": "BatterySwelling",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "swelling_below_threshold",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": 6999,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Repair",
+        "value_minor": 420750,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "RepairBeatsParts",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "regional_hazard_class",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "battery_pack",
+        "confidence_bp": 0,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Hazardous",
+        "value_minor": 0,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "RegionalHazardClass",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "low_confidence",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 6499,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "NeedMorePhotos",
+        "value_minor": 0,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "LowConfidence",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "confidence_exact_threshold",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 6500,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Repair",
+        "value_minor": 303875,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "RepairBeatsParts",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "unknown_class",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "unknown_device",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "MetalRecovery",
+        "value_minor": 0,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "UnknownClass",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "unknown_class_below_confidence",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "unknown_device",
+        "confidence_bp": 6499,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "NeedMorePhotos",
+        "value_minor": 0,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "LowConfidence",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "hazard_overrides_unknown_class",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "unknown_device",
+        "confidence_bp": 0,
+        "swollen_battery_bp": 7000,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Hazardous",
+        "value_minor": 0,
+        "currency": "KES",
+        "hazards": [
+          "SwollenLithiumBattery"
+        ],
+        "reason": "BatterySwelling",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "hazard_class_overrides_low_confidence",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "battery_pack",
+        "confidence_bp": 0,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Hazardous",
+        "value_minor": 0,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "RegionalHazardClass",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "class_smartphone",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "Dead",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "HarvestParts",
+        "value_minor": 198000,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "PartsBeatScrap",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "class_laptop",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "laptop",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "Dead",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "HarvestParts",
+        "value_minor": 1125000,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "PartsBeatScrap",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "class_tablet",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "tablet",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "Dead",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "HarvestParts",
+        "value_minor": 432000,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "PartsBeatScrap",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "class_router",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "router",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "Dead",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "HarvestParts",
+        "value_minor": 162000,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "PartsBeatScrap",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "class_charger",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "charger",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "Dead",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "HarvestParts",
+        "value_minor": 27000,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "PartsBeatScrap",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "class_tv_board",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "tv_board",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "Dead",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "HarvestParts",
+        "value_minor": 225000,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "PartsBeatScrap",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "class_battery_pack",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "battery_pack",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "Dead",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Hazardous",
+        "value_minor": 0,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "RegionalHazardClass",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "class_small_appliance",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "small_appliance",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "Dead",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "HarvestParts",
+        "value_minor": 234000,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "PartsBeatScrap",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "germany_eur_pack",
+      "pack_ref": "DE",
+      "request": {
+        "class_id": "laptop",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "Dead",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "HarvestParts",
+        "value_minor": 14400,
+        "currency": "EUR",
+        "hazards": [],
+        "reason": "PartsBeatScrap",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "no_partners_empty_pack",
+      "pack_ref": "TEST_EMPTY",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Repair",
+        "value_minor": 420750,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "RepairBeatsParts",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "no_location_partner_order",
+      "pack_ref": "TEST_TIE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Repair",
+        "value_minor": 420750,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "RepairBeatsParts",
+        "destinations": [
+          {
+            "partner_id": "alpha",
+            "distance_m": 0
+          },
+          {
+            "partner_id": "beta",
+            "distance_m": 0
+          },
+          {
+            "partner_id": "gamma",
+            "distance_m": 0
+          }
+        ],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "equal_distance_partner_id_tiebreak",
+      "pack_ref": "TEST_TIE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": {
+          "lat": 0.0,
+          "lng": 0.0
+        }
+      },
+      "expected_passport_or_error": {
+        "disposition": "Repair",
+        "value_minor": 420750,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "RepairBeatsParts",
+        "destinations": [
+          {
+            "partner_id": "alpha",
+            "distance_m": 111195
+          },
+          {
+            "partner_id": "beta",
+            "distance_m": 111195
+          },
+          {
+            "partner_id": "gamma",
+            "distance_m": 111195
+          }
+        ],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "hazardous_destinations_sorted",
+      "pack_ref": "TEST_HAZARD",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": 7000,
+        "condition": "PowersOn",
+        "location": {
+          "lat": 0.0,
+          "lng": 0.0
+        }
+      },
+      "expected_passport_or_error": {
+        "disposition": "Hazardous",
+        "value_minor": 0,
+        "currency": "KES",
+        "hazards": [
+          "SwollenLithiumBattery"
+        ],
+        "reason": "BatterySwelling",
+        "destinations": [
+          {
+            "partner_id": "haz-a",
+            "distance_m": 111195
+          },
+          {
+            "partner_id": "haz-b",
+            "distance_m": 111195
+          }
+        ],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "maximum_i64_prices",
+      "pack_ref": "TEST_OVERFLOW",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "Dead",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "HarvestParts",
+        "value_minor": 8301034833169298226,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "PartsBeatScrap",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "repair_integer_intermediate",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 7777,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Repair",
+        "value_minor": 363575,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "RepairBeatsParts",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "zero_confidence_exact_zero_threshold",
+      "pack_ref": "TEST_EMPTY",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 0,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "NeedMorePhotos",
+        "value_minor": 0,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "LowConfidence",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "valid_location_bounds",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": {
+          "lat": 90.0,
+          "lng": 180.0
+        }
+      },
+      "expected_passport_or_error": {
+        "disposition": "Repair",
+        "value_minor": 420750,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "RepairBeatsParts",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "invalid_empty_class",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_class_id"
+      }
+    },
+    {
+      "name": "invalid_non_string_class",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": 12,
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_class_id"
+      }
+    },
+    {
+      "name": "invalid_confidence_above_max",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 10001,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "confidence_out_of_range"
+      }
+    },
+    {
+      "name": "invalid_confidence_negative",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": -1,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "confidence_out_of_range"
+      }
+    },
+    {
+      "name": "invalid_swelling_above_max",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": 10001,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "swollen_battery_out_of_range"
+      }
+    },
+    {
+      "name": "invalid_swelling_negative",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": -1,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "swollen_battery_out_of_range"
+      }
+    },
+    {
+      "name": "invalid_condition",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "Unknown",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_condition"
+      }
+    },
+    {
+      "name": "invalid_latitude",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": {
+          "lat": 91,
+          "lng": 0
+        }
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_location"
+      }
+    },
+    {
+      "name": "invalid_longitude",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": {
+          "lat": 0,
+          "lng": 181
+        }
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_location"
+      }
+    },
+    {
+      "name": "invalid_nonfinite_coordinate",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": {
+          "lat": "NaN",
+          "lng": 0
+        }
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_location"
+      }
+    },
+    {
+      "name": "invalid_location_shape",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": "Nairobi"
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_location"
+      }
+    },
+    {
+      "name": "confidence_one_below_de_threshold",
+      "pack_ref": "DE",
+      "request": {
+        "class_id": "router",
+        "confidence_bp": 6799,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "NeedMorePhotos",
+        "value_minor": 0,
+        "currency": "EUR",
+        "hazards": [],
+        "reason": "LowConfidence",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "confidence_exact_de_threshold",
+      "pack_ref": "DE",
+      "request": {
+        "class_id": "router",
+        "confidence_bp": 6800,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Repair",
+        "value_minor": 3264,
+        "currency": "EUR",
+        "hazards": [],
+        "reason": "RepairBeatsParts",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "swelling_exact_de_threshold",
+      "pack_ref": "DE",
+      "request": {
+        "class_id": "laptop",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": 6800,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Hazardous",
+        "value_minor": 0,
+        "currency": "EUR",
+        "hazards": [
+          "SwollenLithiumBattery"
+        ],
+        "reason": "BatterySwelling",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "swelling_threshold_zero",
+      "pack_ref": "TEST_EMPTY",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": 0,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Repair",
+        "value_minor": 420750,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "RepairBeatsParts",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "empty_destination_list_for_hazard",
+      "pack_ref": "TEST_EMPTY",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": 7000,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Hazardous",
+        "value_minor": 0,
+        "currency": "KES",
+        "hazards": [
+          "SwollenLithiumBattery"
+        ],
+        "reason": "BatterySwelling",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "invalid_request_shape",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "disposition": "Repair",
+        "value_minor": 420750,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "RepairBeatsParts",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "invalid_optional_fields_absent",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "condition": "Dead"
+      },
+      "expected_passport_or_error": {
+        "disposition": "HarvestParts",
+        "value_minor": 198000,
+        "currency": "KES",
+        "hazards": [],
+        "reason": "PartsBeatScrap",
+        "destinations": [],
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "pack_invalid_pack_shape",
+      "pack_ref": "INVALID_PACK_SHAPE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_pack"
+      }
+    },
+    {
+      "name": "pack_invalid_region",
+      "pack_ref": "INVALID_REGION",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_pack_region"
+      }
+    },
+    {
+      "name": "pack_invalid_version",
+      "pack_ref": "INVALID_VERSION",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_pack_version"
+      }
+    },
+    {
+      "name": "pack_invalid_collections",
+      "pack_ref": "INVALID_COLLECTIONS",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_pack_collections"
+      }
+    },
+    {
+      "name": "pack_invalid_price_shape",
+      "pack_ref": "INVALID_PRICE_SHAPE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_pack_price"
+      }
+    },
+    {
+      "name": "pack_invalid_partner_id",
+      "pack_ref": "INVALID_PARTNER_ID",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_partner_id"
+      }
+    },
+    {
+      "name": "pack_invalid_partner_name",
+      "pack_ref": "INVALID_PARTNER_NAME",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_partner_name"
+      }
+    },
+    {
+      "name": "pack_invalid_partner_kind",
+      "pack_ref": "INVALID_PARTNER_KIND",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_partner_kind"
+      }
+    },
+    {
+      "name": "pack_invalid_partner_accepts",
+      "pack_ref": "INVALID_PARTNER_ACCEPTS",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_partner_accepts"
+      }
+    },
+    {
+      "name": "pack_invalid_rules_shape",
+      "pack_ref": "INVALID_RULES_SHAPE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_pack_rules"
+      }
+    },
+    {
+      "name": "pack_invalid_hazard_classes",
+      "pack_ref": "INVALID_HAZARD_CLASSES",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_hazard_classes"
+      }
+    },
+    {
+      "name": "invalid_confidence_type",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": "9000",
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "confidence_out_of_range"
+      }
+    },
+    {
+      "name": "invalid_swelling_type",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": "7000",
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "swollen_battery_out_of_range"
+      }
+    },
+    {
+      "name": "invalid_condition_type",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": 1,
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_condition"
+      }
+    },
+    {
+      "name": "invalid_missing_location_coordinate",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": {
+          "lat": 0.0
+        }
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_location"
+      }
+    },
+    {
+      "name": "pack_duplicate_price_class",
+      "pack_ref": "INVALID_DUPLICATE_PRICE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "duplicate_price_class"
+      }
+    },
+    {
+      "name": "pack_negative_price",
+      "pack_ref": "INVALID_NEGATIVE_PRICE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "negative_price"
+      }
+    },
+    {
+      "name": "pack_duplicate_partner_id",
+      "pack_ref": "INVALID_DUPLICATE_PARTNER",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "duplicate_partner_id"
+      }
+    },
+    {
+      "name": "pack_invalid_partner_coordinates",
+      "pack_ref": "INVALID_PARTNER_COORDS",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_partner_coordinates"
+      }
+    },
+    {
+      "name": "pack_invalid_basis_points",
+      "pack_ref": "INVALID_BP",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "basis_points_out_of_range"
+      }
+    },
+    {
+      "name": "pack_invalid_currency",
+      "pack_ref": "INVALID_CURRENCY",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_currency"
+      }
+    },
+    {
+      "name": "pack_invalid_locale",
+      "pack_ref": "INVALID_LOCALE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_locale"
+      }
+    },
+    {
+      "name": "pack_duplicate_hazard_class",
+      "pack_ref": "INVALID_DUPLICATE_HAZARD",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "duplicate_hazard_class"
+      }
+    },
+    {
+      "name": "pack_duplicate_partner_class",
+      "pack_ref": "INVALID_DUPLICATE_ACCEPTS",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "duplicate_partner_class"
+      }
+    },
+    {
+      "name": "pack_invalid_data_status",
+      "pack_ref": "INVALID_DATA_STATUS",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_data_status"
+      }
+    },
+    {
+      "name": "invalid_request_null",
+      "pack_ref": "KE",
+      "request": null,
+      "expected_passport_or_error": {
+        "error": "invalid_request"
+      }
+    },
+    {
+      "name": "invalid_request_string",
+      "pack_ref": "KE",
+      "request": "bad",
+      "expected_passport_or_error": {
+        "error": "invalid_request"
+      }
+    },
+    {
+      "name": "invalid_missing_class",
+      "pack_ref": "KE",
+      "request": {
+        "confidence_bp": 9000,
+        "condition": "Dead"
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_class_id"
+      }
+    },
+    {
+      "name": "invalid_missing_confidence",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "condition": "Dead"
+      },
+      "expected_passport_or_error": {
+        "error": "confidence_out_of_range"
+      }
+    },
+    {
+      "name": "invalid_missing_condition",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_condition"
+      }
+    },
+    {
+      "name": "invalid_partner_coordinate_nan",
+      "pack_ref": "KE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "condition": "Dead",
+        "location": {
+          "lat": "NaN",
+          "lng": 0
+        }
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_location"
+      }
+    },
+    {
+      "name": "pack_invalid_partner_shape",
+      "pack_ref": "INVALID_PARTNER_SHAPE",
+      "request": {
+        "class_id": "smartphone",
+        "confidence_bp": 9000,
+        "swollen_battery_bp": null,
+        "condition": "PowersOn",
+        "location": null
+      },
+      "expected_passport_or_error": {
+        "error": "invalid_pack_partner"
+      }
+    }
+  ]
+}

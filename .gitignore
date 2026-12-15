@@ -1,0 +1,35 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Rust
+engine-rs/target/
+
+# Node / frontend
+app/node_modules/
+app/dist/
+app/.vite/
+
+# Locally trained model and dataset artifacts
+ml/runs/
+ml/artifacts/
+ml/data/raw/
+ml/data/processed/
+app/public/models/*.onnx
+app/public/wasm/*.wasm
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/

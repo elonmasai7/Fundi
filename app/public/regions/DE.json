@@ -1,0 +1,24 @@
+{
+  "region": "DE",
+  "version": 1,
+  "currency": "EUR",
+  "locale": "de-DE",
+  "data_status": "illustrative",
+  "prices": [
+    {"class_id": "smartphone", "resale_minor": 9500, "parts_minor": 2800, "scrap_minor": 200},
+    {"class_id": "laptop", "resale_minor": 52000, "parts_minor": 16000, "scrap_minor": 1200},
+    {"class_id": "tablet", "resale_minor": 19000, "parts_minor": 6000, "scrap_minor": 350},
+    {"class_id": "router", "resale_minor": 8000, "parts_minor": 2400, "scrap_minor": 180},
+    {"class_id": "charger", "resale_minor": 1400, "parts_minor": 400, "scrap_minor": 25},
+    {"class_id": "tv_board", "resale_minor": 7200, "parts_minor": 3000, "scrap_minor": 500},
+    {"class_id": "battery_pack", "resale_minor": 4800, "parts_minor": 900, "scrap_minor": 0},
+    {"class_id": "small_appliance", "resale_minor": 11000, "parts_minor": 3400, "scrap_minor": 550}
+  ],
+  "partners": [],
+  "rules": {
+    "min_confidence_bp": 6800,
+    "swell_threshold_bp": 6800,
+    "repair_value_factor_bp": 6000,
+    "extra_hazard_classes": ["battery_pack"]
+  }
+}

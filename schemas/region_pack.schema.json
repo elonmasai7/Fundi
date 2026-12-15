@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fundi.invalid/schemas/region_pack.schema.json",
+  "title": "Fundi Region Pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["region", "version", "currency", "locale", "data_status", "prices", "partners", "rules"],
+  "properties": {
+    "region": {"type": "string", "minLength": 2, "maxLength": 16, "pattern": "^[A-Z0-9_-]+$"},
+    "version": {"type": "integer", "minimum": 1},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "locale": {"type": "string", "minLength": 2, "maxLength": 35, "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"},
+    "data_status": {"enum": ["illustrative", "verified"]},
+    "prices": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["class_id", "resale_minor", "parts_minor", "scrap_minor"],
+        "properties": {
+          "class_id": {"type": "string", "minLength": 1},
+          "resale_minor": {"type": "integer", "minimum": 0},
+          "parts_minor": {"type": "integer", "minimum": 0},
+          "scrap_minor": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "partners": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "name", "kind", "lat", "lng", "accepts"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["Repair", "Refurbish", "Recycler", "Hazardous"]},
+          "lat": {"type": "number", "minimum": -90, "maximum": 90},
+          "lng": {"type": "number", "minimum": -180, "maximum": 180},
+          "accepts": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+        }
+      }
+    },
+    "rules": {
+      "type": "object", "additionalProperties": false,
+      "required": ["min_confidence_bp", "swell_threshold_bp", "repair_value_factor_bp", "extra_hazard_classes"],
+      "properties": {
+        "min_confidence_bp": {"type": "integer", "minimum": 0, "maximum": 10000},
+        "swell_threshold_bp": {"type": "integer", "minimum": 0, "maximum": 10000},
+        "repair_value_factor_bp": {"type": "integer", "minimum": 0, "maximum": 10000},
+        "extra_hazard_classes": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+      }
+    }
+  }
+}
