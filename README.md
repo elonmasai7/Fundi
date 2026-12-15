@@ -240,6 +240,16 @@ The service exposes:
 
 The service uses strict Pydantic models, JSON Schema validation for pack data, typed problem details for errors, environment-based CORS configuration, and structured request logging. Do not expose a public deployment with permissive CORS or unreviewed region data.
 
+## Deploy on Render
+
+A root-level [`render.yaml`](render.yaml) Blueprint configures both Fundi services from one repository: the Vite PWA as a Static Site and the FastAPI service as a Python Web Service. The detailed deployment instructions, environment-variable setup, service commands, endpoint URLs, and free-tier limitations are in [`docs/RENDER_DEPLOYMENT.md`](docs/RENDER_DEPLOYMENT.md).
+
+To deploy, push the complete repository to GitHub, then choose **New → Blueprint** in Render and connect the repository. During the initial setup, supply `FUNDI_CORS_ORIGINS` using the exact Static Site origin (for example `https://fundi-web.onrender.com`) and optionally `http://localhost:5173`.
+
+The API is deployed alongside the PWA, but the current frontend still loads its checked-in region packs from its own `/regions/` assets. The API is not yet wired into the frontend. The Blueprint also does not train ONNX models or compile Rust WASM; those artifacts must be produced using the documented project toolchain before a complete photo-inference flow is available.
+
+Render Free web services spin down after 15 minutes of inactivity and may take about a minute to restart. Treat the free API deployment as a demo/staging environment, not a production availability commitment.
+
 ## Frontend details
 
 - React + TypeScript strict mode, bundled by Vite.

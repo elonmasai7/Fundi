@@ -1,0 +1,41 @@
+# Fundi Render Blueprint.
+# Keep this file at the repository root so both services share one source repo.
+services:
+  # React/Vite offline-first PWA. Build paths are relative to the repository root.
+  - type: web
+    runtime: static
+    name: fundi-web
+    buildCommand: cd app && npm install --no-audit --no-fund && npm run build
+    staticPublishPath: app/dist
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(self), geolocation=(self)
+
+  # FastAPI region-pack/reference API. The repository root is the working
+  # directory so backend.app and engine_py are both importable.
+  - type: web
+    runtime: python
+    name: fundi-api
+    plan: free
+    buildCommand: pip install --disable-pip-version-check -r backend/requirements.txt
+    startCommand: PYTHONPATH=.:engine_py:backend uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.18"
+      - key: FUNDI_LOG_LEVEL
+        value: INFO
+      # Enter the deployed Fundi Static Site origin, plus localhost if useful.
+      # Example: https://fundi-web.onrender.com,http://localhost:5173
+      - key: FUNDI_CORS_ORIGINS
+        sync: false
