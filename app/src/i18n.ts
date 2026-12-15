@@ -36,6 +36,16 @@ const en: Translation = {
   RegionalHazardClass: "This device class is designated hazardous in this region.", LowConfidence: "The device prediction is below the regional confidence threshold.",
   UnknownClass: "This device class has no regional value entry.", RepairBeatsParts: "Repair value is preferred to parts recovery.",
   PartsBeatScrap: "Reusable parts value is preferred to scrap recovery.", SafeMetalRecovery: "Material recovery is selected for the damaged device.",
+  custodyDisabled: "Signed passport verification is disabled", custodyDisabledDescription: "The feature remains off until the Rust, Python, WASM and frontend custody checks all pass in CI.",
+  verifyPassport: "Verify a signed passport", signedPassport: "Signed passport", signedPassportDescription: "Create a portable, tamper-evident record. Your signing identity stays in this browser.",
+  createSignedPassport: "Create signed passport", creatingSignedPassport: "Signing passport…", signedQrAlt: "Signed passport QR code", signedTextForm: "Passport text form", verifyThisPassport: "Verify this passport",
+  signingNotReady: "Create a disposition passport before signing it.", signingFailed: "The passport could not be signed. The identity was not exported.",
+  verifyTitle: "Verify a Fundi passport", verifyDescription: "Check a FUNDI1 record offline with the Rust verification engine.", pasteSignedPassport: "Paste signed passport text", verifyNow: "Verify passport", scanUsingCamera: "Scan QR with camera", readCameraFrame: "Read current camera frame", stopCamera: "Stop camera", cameraUnavailable: "Camera access is unavailable. You can paste the passport text instead.", noQrFound: "No Fundi QR code was found in this frame.",
+  notVerified: "NOT VERIFIED", verifiedIntegrityOnly: "UNALTERED — decision not re-derived", verifiedIntegrityAndDecision: "UNALTERED — decision re-derived", packNotAvailable: "The matching region pack is not available in this offline cache.", engineVersionDiffers: "The passport was signed by a different engine version; the decision was not re-derived.",
+  verificationError: "Verification failed closed. No positive result can be shown.", VerifierUnavailable: "The local Rust verifier is not ready. This passport is NOT VERIFIED.", resetIdentity: "Reset signing identity", resetIdentityDone: "A new local signing identity has been created.", resetIdentityFailed: "The signing identity could not be reset.", identityResetWarning: "Resetting identity breaks the link to passports previously issued by this browser. Existing passports remain verifiable.",
+  nonGoalsTitle: "What verification does not prove", deviceMatchNotProven: "It does not prove that the physical device matches the photo or claimed class.", signerIdentityNotProven: "It does not identify the signer. The public key is a pseudonymous per-installation identifier.", issueDateNotProven: "It does not prove the issue date. The date is supplied by the signer's device.", copyNotPrevented: "It does not prevent copying. A QR code can be shown for a different device.",
+  recordClass: "Device class", recordDisposition: "Disposition", recordValue: "Recorded value (minor units)", recordIssuedDay: "Issue day (self-asserted)", recordRegion: "Region", assuranceReason: "Why the decision was not re-derived", backToFundi: "Back to Fundi", identityResetConfirm: "Reset this browser's signing identity? Previously issued passports remain verifiable.",
+  MalformedEnvelope: "Malformed passport envelope", UnsupportedVersion: "Unsupported passport format version", FieldTooLong: "A passport field is too long", InvalidCharset: "A passport field has an invalid character set", UnknownEnumCode: "Unknown condition, disposition, hazard, or reason code", InvalidFlag: "Invalid optional-field flag", ValueOutOfRange: "A passport value is outside its allowed range", NegativeValue: "The recorded value is negative", HazardsNotCanonical: "Hazard codes are unsorted or duplicated", TrailingBytes: "Unexpected trailing data in the passport", NonCanonical: "The passport encoding is not canonical", BadSignature: "The Ed25519 signature is invalid", PackMismatch: "The supplied region pack does not match the signed pack digest", RecomputeMismatch: "The signed decision does not match the engine's recomputed decision",
 };
 
 const sw: Translation = {
@@ -70,6 +80,16 @@ const sw: Translation = {
   RegionalHazardClass: "Aina hii ya kifaa imeainishwa kuwa hatari katika eneo hili.", LowConfidence: "Utabiri wa kifaa uko chini ya kiwango cha eneo.",
   UnknownClass: "Aina hii ya kifaa haina thamani iliyowekwa kwenye eneo hili.", RepairBeatsParts: "Thamani ya ukarabati inapendelewa kuliko vipuri.",
   PartsBeatScrap: "Thamani ya vipuri vinavyotumika inapendelewa kuliko chuma chakavu.", SafeMetalRecovery: "Urejeshaji wa malighafi umechaguliwa kwa kifaa kilichoharibika.",
+  custodyDisabled: "Uthibitishaji wa pasipoti iliyosainiwa umezimwa", custodyDisabledDescription: "Kipengele hiki kitawezeshwa baada ya majaribio yote ya Rust, Python, WASM na kiolesura kufaulu kwenye CI.",
+  verifyPassport: "Thibitisha pasipoti iliyosainiwa", signedPassport: "Pasipoti iliyosainiwa", signedPassportDescription: "Tengeneza rekodi inayoweza kubebwa na inayotambua mabadiliko. Utambulisho wako wa kusaini hubaki kwenye kivinjari hiki.",
+  createSignedPassport: "Tengeneza pasipoti iliyosainiwa", creatingSignedPassport: "Inasaini pasipoti…", signedQrAlt: "Msimbo wa QR wa pasipoti iliyosainiwa", signedTextForm: "Maandishi ya pasipoti", verifyThisPassport: "Thibitisha pasipoti hii",
+  signingNotReady: "Tengeneza pasipoti ya uchambuzi kabla ya kuisaini.", signingFailed: "Pasipoti haikuweza kusainiwa. Utambulisho haukutolewa.",
+  verifyTitle: "Thibitisha pasipoti ya Fundi", verifyDescription: "Kagua rekodi ya FUNDI1 bila mtandao kwa injini ya Rust.", pasteSignedPassport: "Bandika maandishi ya pasipoti iliyosainiwa", verifyNow: "Thibitisha pasipoti", scanUsingCamera: "Changanua QR kwa kamera", readCameraFrame: "Soma fremu ya sasa ya kamera", stopCamera: "Zima kamera", cameraUnavailable: "Kamera haipatikani. Unaweza kubandika maandishi ya pasipoti.", noQrFound: "Hakuna msimbo wa QR wa Fundi uliopatikana kwenye fremu hii.",
+  notVerified: "HAIJATHIBITISHWA", verifiedIntegrityOnly: "HAIJABADILISHWA — uamuzi haukuhesabiwa upya", verifiedIntegrityAndDecision: "HAIJABADILISHWA — uamuzi umehesabiwa upya", packNotAvailable: "Kifurushi cha eneo kinacholingana hakipatikani kwenye hifadhi ya nje ya mtandao.", engineVersionDiffers: "Pasipoti ilisainiwa na toleo tofauti la injini; uamuzi haukuhesabiwa upya.",
+  verificationError: "Uthibitishaji umeshindwa kwa usalama. Hakuna matokeo chanya yanayoonyeshwa.", VerifierUnavailable: "Kithibitishaji cha Rust hakijawa tayari. Pasipoti hii HAIJATHIBITISHWA.", resetIdentity: "Badilisha utambulisho wa kusaini", resetIdentityDone: "Utambulisho mpya wa kusaini umeundwa kwenye kifaa hiki.", resetIdentityFailed: "Utambulisho wa kusaini haukuweza kubadilishwa.", identityResetWarning: "Kubadilisha utambulisho huvunja kiungo na pasipoti zilizotolewa awali na kivinjari hiki. Pasipoti za zamani bado zinaweza kuthibitishwa.",
+  nonGoalsTitle: "Uthibitishaji huu hauthibitishi nini", deviceMatchNotProven: "Hauthibitishi kuwa kifaa halisi kinafanana na picha au aina iliyodaiwa.", signerIdentityNotProven: "Hautambui mtu aliyesaini. Ufunguo wa umma ni kitambulisho bandia cha kila usakinishaji.", issueDateNotProven: "Hauthibitishi tarehe ya kutolewa. Tarehe hutolewa na kifaa cha msainia.", copyNotPrevented: "Hauzuii kunakili. Msimbo wa QR unaweza kuonyeshwa kwa kifaa kingine.",
+  recordClass: "Aina ya kifaa", recordDisposition: "Hatua iliyochaguliwa", recordValue: "Thamani iliyorekodiwa (vipande vidogo vya sarafu)", recordIssuedDay: "Siku ya kutolewa (imetolewa na kifaa)", recordRegion: "Eneo", assuranceReason: "Sababu ya kutohesabu uamuzi upya", backToFundi: "Rudi Fundi", identityResetConfirm: "Badilisha utambulisho wa kusaini wa kivinjari hiki? Pasipoti zilizotolewa awali bado zinaweza kuthibitishwa.",
+  MalformedEnvelope: "Muundo wa pasipoti si sahihi", UnsupportedVersion: "Toleo la muundo wa pasipoti halitumiki", FieldTooLong: "Sehemu ya pasipoti ni ndefu mno", InvalidCharset: "Sehemu ya pasipoti ina herufi zisizokubalika", UnknownEnumCode: "Msimbo wa hali, hatua, hatari au sababu haujulikani", InvalidFlag: "Alama ya sehemu ya hiari si sahihi", ValueOutOfRange: "Thamani ya pasipoti iko nje ya kiwango kinachoruhusiwa", NegativeValue: "Thamani iliyorekodiwa ni hasi", HazardsNotCanonical: "Misimbo ya hatari haijapangwa au imerudiwa", TrailingBytes: "Kuna data ya ziada mwishoni mwa pasipoti", NonCanonical: "Usimbaji wa pasipoti si wa kawaida", BadSignature: "Sahihi ya Ed25519 si sahihi", PackMismatch: "Kifurushi cha eneo hakilingani na alama ya kifurushi iliyosainiwa", RecomputeMismatch: "Uamuzi uliosainiwa haulingani na uamuzi mpya wa injini",
 };
 
 const dictionaries: Record<Language, Translation> = { en, sw };
@@ -80,6 +100,19 @@ export function translate(language: Language, key: string): string {
 }
 
 /** Expose the canonical enum keys so tests can detect untranslated engine outputs. */
+export const CUSTODY_TRANSLATION_KEYS: readonly string[] = [
+  "custodyDisabled", "custodyDisabledDescription", "verifyPassport", "signedPassport", "signedPassportDescription", "createSignedPassport", "creatingSignedPassport",
+  "signedQrAlt", "signedTextForm", "verifyThisPassport", "signingNotReady", "signingFailed", "verifyTitle",
+  "verifyDescription", "pasteSignedPassport", "verifyNow", "scanUsingCamera", "readCameraFrame", "stopCamera",
+  "cameraUnavailable", "noQrFound", "notVerified", "verifiedIntegrityOnly", "verifiedIntegrityAndDecision",
+  "packNotAvailable", "engineVersionDiffers", "verificationError", "resetIdentity", "resetIdentityDone",
+  "resetIdentityFailed", "identityResetWarning", "nonGoalsTitle", "deviceMatchNotProven", "signerIdentityNotProven",
+  "issueDateNotProven", "copyNotPrevented", "recordClass", "recordDisposition", "recordValue", "recordIssuedDay",
+  "recordRegion", "assuranceReason", "backToFundi", "identityResetConfirm", "MalformedEnvelope", "UnsupportedVersion",
+  "FieldTooLong", "InvalidCharset", "UnknownEnumCode", "InvalidFlag", "ValueOutOfRange", "NegativeValue",
+  "HazardsNotCanonical", "TrailingBytes", "NonCanonical", "BadSignature", "PackMismatch", "RecomputeMismatch", "VerifierUnavailable",
+];
+
 export const ENGINE_TRANSLATION_KEYS: readonly string[] = [
   "Repair", "HarvestParts", "MetalRecovery", "Hazardous", "NeedMorePhotos",
   "SwollenLithiumBattery", "BatterySwelling", "RegionalHazardClass", "LowConfidence",

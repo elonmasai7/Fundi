@@ -65,14 +65,14 @@ pub enum Disposition {
 }
 
 /// Machine-readable hazard identifier localized by the frontend.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 pub enum HazardCode {
     /// Battery swelling requires a hazardous handling route.
     SwollenLithiumBattery,
 }
 
 /// Machine-readable reason for the selected disposition.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 pub enum ReasonCode {
     /// Battery swelling overrode all other assessment rules.
     BatterySwelling,

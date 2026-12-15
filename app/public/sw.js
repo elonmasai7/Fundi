@@ -1,7 +1,7 @@
 /* Offline shell and same-origin model/region caching for Fundi. */
-const CACHE_VERSION = "fundi-shell-v2";
+const CACHE_VERSION = "fundi-shell-v3";
 const SHELL_ASSETS = [
-  "/", "/index.html", "/manifest.webmanifest", "/regions/KE.json",
+  "/", "/index.html", "/verify", "/manifest.webmanifest", "/regions/KE.json", "/regions/DE.json",
   "/fundi-logo.png", "/favicon.png", "/apple-touch-icon.png",
   "/fundi-icon-192.png", "/fundi-icon-512.png",
 ];
@@ -15,6 +15,7 @@ self.addEventListener("install", (event) => {
       const response = await fetch(asset, { cache: "no-cache" });
       if (response.ok) await cache.put(asset, response);
     }));
+    await cacheKnownRegionAliases(cache);
     await self.skipWaiting();
   })());
 });
@@ -35,8 +36,12 @@ self.addEventListener("fetch", (event) => {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_VERSION);
       const cached = await cache.match(request);
-      const update = fetch(request).then((response) => {
-        if (response.ok) cache.put(request, response.clone());
+      const update = fetch(request).then(async (response) => {
+        if (response.ok) {
+          await cache.put(request, response.clone());
+          const region = regionFromPackPath(url.pathname);
+          if (region) await putVersionedPack(cache, region, response.clone());
+        }
         return response;
       });
       if (cached) {
@@ -58,3 +63,29 @@ self.addEventListener("fetch", (event) => {
     })());
   }
 });
+
+async function cacheKnownRegionAliases(cache) {
+  for (const region of ["KE", "DE"]) {
+    const response = await cache.match(`/regions/${region}.json`);
+    if (response) await putVersionedPack(cache, region, response);
+  }
+}
+
+function regionFromPackPath(pathname) {
+  const match = /^\/regions\/([A-Z]{2})\.json$/.exec(pathname);
+  return match ? match[1] : null;
+}
+
+async function putVersionedPack(cache, region, response) {
+  try {
+    const pack = await response.clone().json();
+    if (!Number.isSafeInteger(pack.version) || pack.version < 1) return;
+    const url = new URL(
+      `/regions/${region}/${encodeURIComponent(String(pack.version))}.json`,
+      self.location.origin,
+    );
+    await cache.put(new Request(url), response.clone());
+  } catch {
+    // Invalid pack JSON is never added under a versioned verification key.
+  }
+}

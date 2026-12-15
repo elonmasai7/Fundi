@@ -1,1 +1,2 @@
-# The reference engine uses only the Python standard library.
+# Python Ed25519 custody reference implementation.
+cryptography==46.0.4

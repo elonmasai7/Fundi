@@ -7,6 +7,7 @@ name = "fundi-engine"
 version = "1.0.0"
 description = "Pure Python reference implementation of the Fundi disposition engine"
 requires-python = ">=3.11,<3.14"
+dependencies = ["cryptography==46.0.4"]
 
 [tool.setuptools.packages.find]
 include = ["fundi_engine*"]

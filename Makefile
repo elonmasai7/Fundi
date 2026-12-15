@@ -1,6 +1,6 @@
-.PHONY: check schema python rust frontend parity wasm ml-sanity format clean
+.PHONY: check schema python rust frontend parity custody-parity wasm ml-sanity format clean
 
-check: schema python rust wasm frontend parity ml-sanity
+check: schema python rust wasm frontend parity custody-parity ml-sanity
 
 schema:
 	python scripts/validate_packs.py
@@ -27,6 +27,12 @@ wasm:
 	wasm-pack build engine-rs --target web --out-dir ../app/src/wasm --out-name salvage_engine --release
 	mkdir -p app/public/wasm
 	cp app/src/wasm/salvage_engine_bg.wasm app/public/wasm/salvage_engine_bg.wasm
+
+custody-parity:
+	PYTHONPATH=engine_py python scripts/gen_custody_vectors.py
+	git diff --exit-code -- fixtures/custody.json
+	PYTHONPATH=engine_py python -m pytest -q engine_py/tests/test_custody.py engine_py/tests/test_custody_properties.py
+	cargo test --manifest-path engine-rs/Cargo.toml --test custody_parity --test custody_negative --test custody_tamper --test custody_properties
 
 ml-sanity:
 	python -m compileall -q ml

@@ -1,0 +1,33 @@
+{
+  "format": "FUNDI1",
+  "rfc8032_test_vector_1": {
+    "public_key_b64url": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+    "seed_b64url": "nWGxne_9WmC6hEr0kuwsxERJxWl7MmkZcDusAxyuf2A",
+    "signature_b64url": "5VZDAMNgrHKQhuLMgG6CioSHfx645dl02HPgZSJJAVVfuIIVkKM7rMYeOXAc-bRr0lv18FlbviRlUUFDjnoQCw"
+  },
+  "vectors": [
+    {
+      "inputs": {
+        "class_id": "smartphone",
+        "condition": "Dead",
+        "confidence_bp": 9500,
+        "currency": "KES",
+        "disposition": "HarvestParts",
+        "engine_version": "1.0.0",
+        "hazards": [],
+        "issued_day": 20000,
+        "pack_digest_b64url": "1LalS-2UZ1yIcs9LqPLu6v4QgdhzGIs1AVwFE8jvClc",
+        "pack_version": "1",
+        "reason": "PartsBeatScrap",
+        "region": "KE",
+        "swollen_battery_bp": null,
+        "value_minor": 209000
+      },
+      "message_b64url": "ZnVuZGkucGFzc3BvcnQudjEDoQe_884Qvh1w3RjnS8CZZ-TWMJulDV8d3IZkElUxuAUxLjAuMEtFATHUtqVL7ZRnXIhyz0uo8u7q_hCB2HMYizUBXAUTyO8KVwAATiAKc21hcnRwaG9uZQMlHAACAAAAAAADMGhLRVMABg",
+      "name": "kenya_smartphone_dead",
+      "seed_b64url": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "signature_b64url": "yHQj_a0eiBgBuscywFm5QWbeJt08q9nMVUidQR3j8X2aFgBteCW3_2ru9jBYDtrbTOuDh8QavTn-Ab8Ed6cHDQ",
+      "text": "FUNDI1.ZnVuZGkucGFzc3BvcnQudjEDoQe_884Qvh1w3RjnS8CZZ-TWMJulDV8d3IZkElUxuAUxLjAuMEtFATHUtqVL7ZRnXIhyz0uo8u7q_hCB2HMYizUBXAUTyO8KVwAATiAKc21hcnRwaG9uZQMlHAACAAAAAAADMGhLRVMABsh0I_2tHogYAbrHMsBZuUFm3ibdPKvZzFVInUEd4_F9mhYAbXglt_9q7vYwWA7a20zrg4fEGr05_gG_BHenBw0"
+    }
+  ]
+}

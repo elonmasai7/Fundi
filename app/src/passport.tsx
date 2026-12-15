@@ -1,26 +1,31 @@
-/** Accessible passport summary with localized reason, hazards, value, and destinations. */
+/** Accessible passport summary with localized reason, hazards, value, and custody export. */
 
 import type { Language } from "./i18n";
 import { translate } from "./i18n";
 import { DestinationMap } from "./map";
 import type { Destination, Passport, RegionPack } from "./types";
+import { CUSTODY_ENABLED } from "./features";
 
 interface PassportViewProps {
   passport: Passport;
   pack: RegionPack;
   language: Language;
+  onIssueSigned: () => void;
+  signingBusy: boolean;
+  signingError: string | null;
+  signedPassportText: string | null;
+  signedPassportQr: string | null;
 }
 
-/** Display a single passport with its localized reason, value, and verified destinations. */
-export function PassportView({ passport, pack, language }: PassportViewProps): JSX.Element {
+/** Display a decision passport and allow a deterministic Ed25519 QR export. */
+export function PassportView(props: PassportViewProps): JSX.Element {
+  const { passport, pack, language } = props;
   const partnerNames = new Map(pack.partners.map((partner) => [partner.id, partner.name]));
   return (
     <section className="passport" aria-live="polite" aria-labelledby="passport-heading">
       <PassportHeader passport={passport} language={language} />
       <ValuePanel valueMinor={passport.value_minor} pack={pack} language={language} />
-      {passport.hazards.length > 0 && (
-        <HazardNotice passport={passport} language={language} />
-      )}
+      {passport.hazards.length > 0 && <HazardNotice passport={passport} language={language} />}
       <DestinationSection
         destinations={passport.destinations}
         partnerNames={partnerNames}
@@ -28,6 +33,34 @@ export function PassportView({ passport, pack, language }: PassportViewProps): J
         language={language}
       />
       <DestinationMap pack={pack} destinations={passport.destinations} language={language} />
+      {CUSTODY_ENABLED && <SignedExport {...props} />}
+    </section>
+  );
+}
+
+function SignedExport(props: PassportViewProps): JSX.Element {
+  return (
+    <section className="signed-export" aria-labelledby="signed-export-heading">
+      <div className="destination-heading">
+        <h3 id="signed-export-heading">{translate(props.language, "signedPassport")}</h3>
+      </div>
+      <p>{translate(props.language, "signedPassportDescription")}</p>
+      {!props.signedPassportText && (
+        <button className="button button-secondary" onClick={props.onIssueSigned} disabled={props.signingBusy}>
+          {props.signingBusy ? translate(props.language, "creatingSignedPassport") : translate(props.language, "createSignedPassport")}
+        </button>
+      )}
+      {props.signingError && <p className="error-message" role="alert">{props.signingError}</p>}
+      {props.signedPassportQr && props.signedPassportText && (
+        <div className="signed-passport-result">
+          <img src={props.signedPassportQr} alt={translate(props.language, "signedQrAlt")} />
+          <label>
+            <span>{translate(props.language, "signedTextForm")}</span>
+            <textarea readOnly value={props.signedPassportText} rows={4} />
+          </label>
+          <a className="verify-link" href="/verify">{translate(props.language, "verifyThisPassport")}</a>
+        </div>
+      )}
     </section>
   );
 }

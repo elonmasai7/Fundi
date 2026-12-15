@@ -78,3 +78,50 @@ Confidence values, minor-currency amounts, and distances use distinct Rust
 newtypes and Python `NewType` declarations. Their JSON representation remains
 a plain integer so the shared fixture contract is unchanged, while code-level
 types reduce accidental mixing of basis points, money, and meters.
+
+## D-012 — Signed-passport cryptographic dependencies
+
+Signed passports use only established cryptographic libraries. Python pins
+`cryptography==46.0.4` for Ed25519 and uses the standard-library `hashlib`
+implementation of SHA-256. Rust pins `ed25519-dalek==2.1.1` for Ed25519 strict
+verification, `sha2==0.10.8` for SHA-256, and `zeroize==1.8.1` for clearing
+seed/key copies. `base64==0.22.1` implements strict Base64URL encoding.
+`js-sys` and `serde-wasm-bindgen` provide typed browser boundary conversion.
+The frontend pins `qrcode==1.5.4` for QR rendering and `jsqr==1.4.0` as the
+camera-scan fallback, with their pinned TypeScript definitions. No `rand` or
+`getrandom` dependency is added to the decision-engine crate: key generation
+belongs to the browser and receives entropy from `crypto.getRandomValues`.
+
+## D-013 — Custody feature remains disabled until all release gates pass
+
+The custody format and implementation are included, but
+`VITE_FUNDI_CUSTODY_ENABLED` defaults to `false` in local and Render
+configuration. This environment cannot run Rust formatting, clippy, native or
+WASM builds, and cannot install the frontend dependency tree. Per the signed-
+passport addendum's stop condition, custody must remain disabled until the
+complete Python/Rust/WASM/frontend checks, deterministic vector regeneration,
+byte-for-byte cross-language tests, and exhaustive tamper tests pass in CI.
+
+## D-014 — Offline verification uses only cached pack bytes
+
+The verifier does not fetch a pack while verifying a passport. It first
+validates the envelope and signature, then attempts Level 2 re-derivation only
+with a pack already present in the service-worker cache. An absent cache entry
+produces an integrity-only assurance. This keeps the verification path usable
+in airplane mode and prevents network state from influencing a verification
+result.
+
+## D-015 — Python Ed25519 strict-verification limitation (release blocker)
+
+The current PyCA `cryptography` Ed25519 API delegates verification to its
+OpenSSL backend and does not expose a `verify_strict` option. A local negative
+probe using an identity (small-order) public key and a corresponding forged
+Ed25519 signature was accepted by the installed `cryptography==46.0.4` /
+OpenSSL 3.5.5 combination. The Rust verifier calls the required
+`ed25519-dalek::verify_strict`. However, the mandated Python-only dependency
+set does not provide an equivalent strict-verification API, and adding a hand-written curve
+check or another cryptographic primitive/library would violate the addendum's
+fixed dependency/no-custom-crypto rules. This is an unresolved specification
+constraint conflict. The Python verification path must not be represented as
+strict or used for production verification until an approved resolution is
+made. The PWA custody feature therefore remains disabled by default.

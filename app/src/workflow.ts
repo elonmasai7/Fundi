@@ -6,6 +6,8 @@ import type { FundiPageProps } from "./layout";
 
 import { captureFrame, startCamera, stopCamera } from "./camera";
 import { assessWithWasm } from "./engine";
+import { issueSignedPassport } from "./custody/issue";
+import { createPassportQr } from "./custody/qr";
 import { inferDevice, loadModels } from "./inference";
 import { translate, type Language } from "./i18n";
 import { drawLetterboxed } from "./preprocess";
@@ -13,6 +15,34 @@ import { registerOfflineWorker } from "./sw";
 import type { AssessRequest, Condition, Passport, RegionPack } from "./types";
 
 export type RegionCode = "KE" | "DE";
+
+const REGION_CACHE_NAME = "fundi-shell-v3";
+
+async function cacheVersionedRegionPack(
+  region: RegionCode,
+  version: number,
+  bytes: Uint8Array,
+): Promise<void> {
+  if (typeof caches === "undefined") return;
+  try {
+    const cache = await caches.open(REGION_CACHE_NAME);
+    const cacheUrl = new URL(
+      `/regions/${region}/${encodeURIComponent(String(version))}.json`,
+      window.location.origin,
+    );
+    const response = new Response(bytes.slice(), {
+      headers: { "Content-Type": "application/json" },
+    });
+    await cache.put(new Request(cacheUrl), response);
+  } catch {
+    // A failed cache write must not block an otherwise valid online assessment.
+  }
+}
+
+interface LoadedRegionPack {
+  pack: RegionPack;
+  bytes: Uint8Array;
+}
 
 /** Watch browser connectivity and register the offline service worker. */
 export function useOnlineStatus(
@@ -33,22 +63,24 @@ export function useOnlineStatus(
   return online;
 }
 
-/** Load the selected versioned pack from the same-origin offline cache. */
-export function useRegionPack(region: RegionCode): RegionPack | null {
-  const [pack, setPack] = useState<RegionPack | null>(null);
+/** Load the selected versioned pack and preserve its exact source bytes for custody hashes. */
+export function useRegionPack(region: RegionCode): LoadedRegionPack | null {
+  const [loaded, setLoaded] = useState<LoadedRegionPack | null>(null);
   useEffect(() => {
     let active = true;
-    setPack(null);
+    setLoaded(null);
     fetch(`/regions/${region}.json`)
       .then(async (response) => {
         if (!response.ok) throw new Error("Region pack unavailable");
-        return response.json() as Promise<RegionPack>;
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        const value = JSON.parse(new TextDecoder().decode(bytes)) as RegionPack;
+        await cacheVersionedRegionPack(region, value.version, bytes);
+        if (active) setLoaded({ pack: value, bytes });
       })
-      .then((value) => { if (active) setPack(value); })
-      .catch(() => { if (active) setPack(null); });
+      .catch(() => { if (active) setLoaded(null); });
     return () => { active = false; };
   }, [region]);
-  return pack;
+  return loaded;
 }
 
 /** Load both local ONNX models and expose readiness without a remote fallback. */
@@ -107,6 +139,7 @@ export function useDeviceLocation(
 interface AssessmentOptions {
   videoRef: RefObject<HTMLVideoElement>;
   pack: RegionPack | null;
+  packBytes: Uint8Array | null;
   condition: Condition;
   location: AssessRequest["location"];
   language: Language;
@@ -118,6 +151,11 @@ export function useAssessment(options: AssessmentOptions): {
   passport: Passport | null;
   busy: boolean;
   create: () => Promise<void>;
+  sign: () => Promise<void>;
+  signingBusy: boolean;
+  signingError: string | null;
+  signedPassportText: string | null;
+  signedPassportQr: string | null;
   clear: () => void;
   captureCanvasRef: RefObject<HTMLCanvasElement>;
   modelCanvasRef: RefObject<HTMLCanvasElement>;
@@ -126,6 +164,11 @@ export function useAssessment(options: AssessmentOptions): {
   const modelCanvasRef = useRef<HTMLCanvasElement>(null);
   const [passport, setPassport] = useState<Passport | null>(null);
   const [busy, setBusy] = useState(false);
+  const [signingBusy, setSigningBusy] = useState(false);
+  const [signingError, setSigningError] = useState<string | null>(null);
+  const [signedPassportText, setSignedPassportText] = useState<string | null>(null);
+  const [signedPassportQr, setSignedPassportQr] = useState<string | null>(null);
+  const requestRef = useRef<AssessRequest | null>(null);
   async function create(): Promise<void> {
     const { videoRef, pack, condition, location, language, setError } = options;
     const video = videoRef.current;
@@ -135,11 +178,16 @@ export function useAssessment(options: AssessmentOptions): {
     setBusy(true);
     setError(null);
     setPassport(null);
+    setSignedPassportText(null);
+    setSignedPassportQr(null);
+    setSigningError(null);
+    requestRef.current = null;
     try {
       captureFrame(video, sourceCanvas);
       const context = drawLetterboxed(sourceCanvas, modelCanvas);
       const image = context.getImageData(0, 0, modelCanvas.width, modelCanvas.height);
       const inference = await inferDevice(image, condition, location);
+      requestRef.current = inference.request;
       setPassport(await assessWithWasm(inference.request, pack));
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : "";
@@ -149,7 +197,36 @@ export function useAssessment(options: AssessmentOptions): {
       setBusy(false);
     }
   }
-  return { passport, busy, create, clear: () => setPassport(null), captureCanvasRef, modelCanvasRef };
+  async function sign(): Promise<void> {
+    if (!requestRef.current || !options.packBytes) {
+      setSigningError(translate(options.language, "signingNotReady"));
+      return;
+    }
+    setSigningBusy(true);
+    setSigningError(null);
+    try {
+      const signed = await issueSignedPassport(requestRef.current, options.packBytes);
+      const qr = await createPassportQr(signed.text);
+      setSignedPassportText(signed.text);
+      setSignedPassportQr(qr);
+    } catch (caught) {
+      const message = caught instanceof Error ? caught.message : "";
+      setSigningError(message || translate(options.language, "signingFailed"));
+    } finally {
+      setSigningBusy(false);
+    }
+  }
+  function clear(): void {
+    requestRef.current = null;
+    setPassport(null);
+    setSignedPassportText(null);
+    setSignedPassportQr(null);
+    setSigningError(null);
+  }
+  return {
+    passport, busy, create, sign, signingBusy, signingError, signedPassportText,
+    signedPassportQr, clear, captureCanvasRef, modelCanvasRef,
+  };
 }
 
 
@@ -161,12 +238,14 @@ export function useFundiController(): FundiPageProps {
   const [error, setError] = useState<string | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const online = useOnlineStatus(language, setError);
-  const pack = useRegionPack(region);
+  const loadedPack = useRegionPack(region);
+  const pack = loadedPack?.pack ?? null;
+  const packBytes = loadedPack?.bytes ?? null;
   const modelsReady = useModelStatus();
   const camera = useDeviceCamera(streamRef, language, setError);
   const deviceLocation = useDeviceLocation(language, setError);
   const assessment = useCurrentAssessment(
-    camera.videoRef, pack, condition, deviceLocation.location, language, setError,
+    camera.videoRef, pack, packBytes, condition, deviceLocation.location, language, setError,
   );
   return {
     language,
@@ -183,6 +262,11 @@ export function useFundiController(): FundiPageProps {
     modelCanvasRef: assessment.modelCanvasRef,
     busy: assessment.busy,
     passport: assessment.passport,
+    onIssueSigned: () => { void assessment.sign(); },
+    signingBusy: assessment.signingBusy,
+    signingError: assessment.signingError,
+    signedPassportText: assessment.signedPassportText,
+    signedPassportQr: assessment.signedPassportQr,
     locationAdded: deviceLocation.location !== null,
     onRegionChange: (value) => {
       setRegion(value);
@@ -199,10 +283,11 @@ export function useFundiController(): FundiPageProps {
 function useCurrentAssessment(
   videoRef: RefObject<HTMLVideoElement>,
   pack: RegionPack | null,
+  packBytes: Uint8Array | null,
   condition: Condition,
   location: AssessRequest["location"],
   language: Language,
   setError: (message: string | null) => void,
 ): ReturnType<typeof useAssessment> {
-  return useAssessment({ videoRef, pack, condition, location, language, setError });
+  return useAssessment({ videoRef, pack, packBytes, condition, location, language, setError });
 }

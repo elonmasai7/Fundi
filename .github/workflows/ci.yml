@@ -77,3 +77,22 @@ jobs:
       - run: PYTHONPATH=engine_py pytest -q engine_py/tests
       - run: cargo test --manifest-path engine-rs/Cargo.toml --test parity
       - run: python scripts/check_parity.py
+
+  custody-parity:
+    needs: [rust, python, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r engine_py/requirements-dev.txt -r engine_py/requirements.txt
+      - name: Regenerate and require deterministic committed custody vectors
+        run: |
+          PYTHONPATH=engine_py python scripts/gen_custody_vectors.py
+          git diff --exit-code -- fixtures/custody.json
+      - name: Run Python custody reference and property tests
+        run: PYTHONPATH=engine_py pytest -q engine_py/tests/test_custody.py engine_py/tests/test_custody_properties.py
+      - name: Run Rust custody parity, negative, tamper, and property tests
+        run: cargo test --manifest-path engine-rs/Cargo.toml --test custody_parity --test custody_negative --test custody_tamper --test custody_properties

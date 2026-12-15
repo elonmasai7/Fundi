@@ -1,6 +1,11 @@
-/** Strict bridge to the Rust WebAssembly decision engine; never falls back to Python. */
+/** Strict bridge to Rust WebAssembly; missing exports never trigger a different engine. */
 
-import initWasm, { assess_json } from "./wasm/salvage_engine.js";
+import initWasm, {
+  assess_json,
+  issue_passport,
+  public_key_from_seed,
+  verify_passport,
+} from "./wasm/salvage_engine.js";
 
 import type { AssessRequest, Passport, RegionPack } from "./types";
 
@@ -13,6 +18,11 @@ export async function initializeEngine(): Promise<void> {
   initialized = true;
 }
 
+/** Report whether the Rust module is already loaded without initiating network access. */
+export function isEngineInitialized(): boolean {
+  return initialized;
+}
+
 /** Call Rust with a validated request and active region pack and parse its JSON output. */
 export async function assessWithWasm(request: AssessRequest, pack: RegionPack): Promise<Passport> {
   await initializeEngine();
@@ -22,8 +32,36 @@ export async function assessWithWasm(request: AssessRequest, pack: RegionPack): 
   return response;
 }
 
+/** Derive the public part of the installation identity without exposing the seed. */
+export async function publicKeyFromWasm(seed: Uint8Array): Promise<Uint8Array> {
+  await initializeEngine();
+  return public_key_from_seed(seed);
+}
+
+/** Issue an Ed25519-signed passport using the exact pack bytes and caller issue day. */
+export async function issuePassportWithWasm(
+  request: AssessRequest,
+  packBytes: Uint8Array,
+  seed: Uint8Array,
+  issuedDay: number,
+): Promise<string> {
+  await initializeEngine();
+  return issue_passport(request, packBytes, seed, issuedDay);
+}
+
+/** Verify a signed passport with Rust; the optional pack is always supplied from cache. */
+export async function verifyPassportWithWasm(
+  text: string,
+  packBytes: Uint8Array | undefined,
+  engineVersion: string,
+): Promise<unknown> {
+  await initializeEngine();
+  return verify_passport(text, packBytes, engineVersion);
+}
+
 function isEngineError(value: unknown): value is { error: string } {
-  return typeof value === "object" && value !== null && "error" in value && typeof value.error === "string";
+  return typeof value === "object" && value !== null
+    && "error" in value && typeof value.error === "string";
 }
 
 function isPassport(value: unknown): value is Passport {

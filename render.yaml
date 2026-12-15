@@ -7,6 +7,9 @@ services:
     name: fundi-web
     buildCommand: cd app && npm install --no-audit --no-fund && npm run build
     staticPublishPath: app/dist
+    envVars:
+      - key: VITE_FUNDI_CUSTODY_ENABLED
+        value: "false"
     headers:
       - path: /sw.js
         name: Cache-Control
@@ -20,6 +23,10 @@ services:
       - path: /*
         name: Permissions-Policy
         value: camera=(self), geolocation=(self)
+    routes:
+      - type: rewrite
+        source: /verify
+        destination: /index.html
 
   # FastAPI region-pack/reference API. The repository root is the working
   # directory so backend.app and engine_py are both importable.
@@ -27,7 +34,7 @@ services:
     runtime: python
     name: fundi-api
     plan: free
-    buildCommand: pip install --disable-pip-version-check -r backend/requirements.txt
+    buildCommand: pip install --disable-pip-version-check -r backend/requirements.txt -r engine_py/requirements.txt
     startCommand: PYTHONPATH=.:engine_py:backend uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:

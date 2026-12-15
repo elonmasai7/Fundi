@@ -6,6 +6,8 @@
 
 <p align="center"><strong>A safer next step for electronics.</strong><br />Turn a device photo into a localised Disposition Passport, with device identity, recommended handling, indicative value, hazards, and suitable destinations.</p>
 
+Source repository: [github.com/elonmasai7/Fundi](https://github.com/elonmasai7/Fundi).
+
 Fundi is an offline-first Progressive Web App (PWA) prototype for responsible end-of-life electronics handling. Its intended flow is to capture a device photo, run computer-vision models locally in the browser, send a typed request to a deterministic rules engine compiled to WebAssembly, and present a Disposition Passport using the currently selected region pack.
 
 The repository includes a **Rust decision engine** (`engine-rs/`, crate name `salvage-engine`) and a pure-Python reference engine (`engine_py/`). Both engines use the same JSON fixtures as their parity contract. The optional FastAPI service distributes region packs and exposes the Python reference implementation for integration testing; it is not required for the browser's local decision flow.
@@ -38,18 +40,20 @@ These are static interface-preview renders based on the current page structure, 
 
 | Path | Responsibility |
 | --- | --- |
-| `app/` | TypeScript, React, Vite PWA, camera capture, ONNX Runtime Web, Rust WASM bridge, i18n, service worker, and Leaflet destination map. |
+| `app/` | TypeScript, React, Vite PWA, camera capture, ONNX Runtime Web, Rust WASM bridge, offline signed-passport verifier, i18n, service worker, and Leaflet destination map. |
 | `engine-rs/` | Native Rust and WebAssembly decision engine, typed domain model, validation, rules, geography, parity tests, property tests, and benchmark. |
-| `engine_py/` | Pure-Python reference engine and tests. |
+| `engine_py/` | Pure-Python reference engine, signed-passport reference implementation, and tests. |
 | `backend/` | FastAPI + Pydantic v2 endpoints for health, versioned region packs, and reference assessment. |
 | `ml/` | Dataset conversion, YOLOv8n and battery-classifier training, ONNX export/quantization, evaluation, and synthetic pipeline smoke test. |
 | `regions/` | Region-specific configuration examples for Kenya and Germany. |
 | `schemas/` | JSON Schema for region packs. |
 | `fixtures/cases.json` | Shared engine-parity cases consumed by Python and Rust tests. |
 | `fixtures/packs.json` | Shared region-pack data for the parity cases. |
+| `fixtures/custody.json` | Generated signed-passport known-answer vectors shared by Python and Rust. |
+| `docs/CUSTODY.md` | Signed-passport threat model, claims, privacy, and manual verification procedure. |
 | `docs/` | Architecture, engine contract, decisions, dataset notes, evaluation status, region-pack guidance, and project snapshots. |
 | `scripts/` | Bootstrap, local run, schema validation, parity, snapshot rendering, and full-check commands. |
-| `.github/workflows/ci.yml` | CI checks for schema, Rust, Python, frontend, ML smoke, and parity. |
+| `.github/workflows/ci.yml` | CI checks for schema, Rust, Python, frontend, ML smoke, engine parity, and signed-passport custody parity. |
 
 ## Quick start
 
@@ -68,7 +72,7 @@ The complete development toolchain is:
 ### Install the development dependencies
 
 ```bash
-git clone <your-repository-url> fundi
+git clone https://github.com/elonmasai7/Fundi.git fundi
 cd fundi
 ./scripts/bootstrap.sh
 ```
@@ -171,6 +175,106 @@ Rules are evaluated in this exact order; the first match wins:
 - Destination ordering is deterministic. When a user location is unavailable, partners are ordered by `partner_id` and the UI labels distance as unavailable.
 - A typed error is returned for invalid input. The engines do not accept malformed packs and continue with partial or default data.
 - The integer repair-base rounding ambiguity is resolved in [`docs/DECISIONS.md`](docs/DECISIONS.md): integer floor division is used for the repair factor step, followed by the specified round-half-up confidence step.
+
+## Signed Passports: Offline Custody (Format v1)
+
+Fundi defines a versioned, self-contained signed passport format in
+[`docs/ENGINE_SPEC.md`, Section 9](docs/ENGINE_SPEC.md#9-custody-signed-passports-format-v1).
+The implementation and security boundaries are described in
+[`docs/CUSTODY.md`](docs/CUSTODY.md). After the release gates pass and the feature is explicitly enabled, a passport
+can be exported as a `FUNDI1.` text envelope for a QR code or pasted text, then
+checked locally without an account or network connection. In this repository,
+issuance and verification remain disabled by default; `/verify` displays the
+release-gate notice until that status changes.
+
+### What a valid signature proves
+
+- **Integrity:** the record bytes are exactly what the holder of the embedded
+  Ed25519 public key signed.
+- **Decision assurance (Level 2 only):** when the exact identified region-pack
+  bytes and matching engine version are available, the decision fields are
+  the ones the engine derives from the signed inputs.
+
+### What it does not prove
+
+These limitations are part of the protocol and are displayed in the verifier UI.
+A valid signature does **not** prove:
+
+- That the physical device matches the photo or the class claimed.
+- Who the signer is. The public key is a pseudonymous per-installation
+  identifier, not an identity.
+- That the issue date is true. It is self-asserted by the signer's device.
+- That a record has not been copied. A QR can be shown for a different device.
+
+The signature proves record integrity, not physical inspection, device identity,
+ownership, or the signer's legal authority. A copied QR remains a copied QR;
+format v1 does not bind the record to a physical object.
+
+### Format and privacy
+
+Format v1 uses pure Ed25519 signatures (RFC 8032), SHA-256 pack digests, and
+strict unpadded Base64URL encoding. The signed message has a fixed field order,
+integer endianness, ASCII constraints, and append-only enum registries. Rust
+uses `ed25519-dalek` strict verification; Python uses the `cryptography`
+Ed25519 implementation. Cryptographic primitives are delegated to these
+maintained libraries; Fundi does not implement cryptography itself.
+
+The record deliberately excludes location, destinations, photos, user
+identifiers, free text, and sub-day timestamps. The public key is stable for one
+browser installation, so passports from that installation can be linked. When
+custody is enabled, the **Reset signing identity** action deletes the local
+IndexedDB seed and creates a new pseudonymous identity for future passports.
+Existing passports remain verifiable under their original public keys.
+
+The seed-generation implementation uses browser `crypto.getRandomValues` and
+persists the seed only in IndexedDB. If secure randomness or IndexedDB is
+unavailable, issuing is disabled; the app must not silently use an unsaved key.
+When the release gate is opened, the verifier accepts pasted text or a camera
+scan, checks the signature locally through the Rust/WASM verifier, and may
+re-derive decision fields from a matching cached region pack. The verification
+path makes no network request.
+
+### Verification outcomes
+
+- **Unaltered — decision re-derived:** signature, exact pack digest, region,
+  pack version, engine version, and recomputed decision fields all match. The
+  verifier reads only the exact `/regions/{region}/{pack_version}.json` entry
+  in the service-worker cache; it never fetches a pack during verification.
+- **Unaltered — decision not re-derived:** signature is valid, but the exact
+  pack is unavailable or the verifier uses a different engine version. The UI
+  states why it cannot re-derive the decision.
+- **NOT VERIFIED:** malformed input, unsupported version, invalid signature,
+  digest mismatch, recomputation mismatch, exceptions, or unexpected verifier
+  results. Only the explicit `Verified` result can produce a positive state.
+
+### Release gate and verification tests
+
+Signed-passport issuance and verification are **disabled by default** with
+`VITE_FUNDI_CUSTODY_ENABLED=false` (also set to `false` in the Render Blueprint).
+Do not enable the feature until the full Python, Rust formatting/clippy/native
+build/tests, WASM build, frontend lint/typecheck/tests/build, deterministic
+vector regeneration, cross-language parity, and exhaustive tamper tests pass
+in CI. The Python `cryptography` Ed25519 API does not expose a `verify_strict` mode.
+A negative probe against the pinned local `cryptography`/OpenSSL backend accepted
+an identity (small-order) public-key signature. Rust uses the required
+`ed25519-dalek::verify_strict`, but the Python reference verifier does not yet
+meet the same weak-key rejection requirement. This is a documented constraint
+conflict, not a passing gate. The current development environment also could
+not run Rust or install the frontend dependency tree. The disabled default is
+intentional; see [D-015](docs/DECISIONS.md#d-015--python-ed25519-strict-verification-limitation-release-blocker).
+
+The generated known-answer fixture is maintained by:
+
+```bash
+PYTHONPATH=engine_py python scripts/gen_custody_vectors.py
+PYTHONPATH=engine_py pytest -q engine_py/tests/test_custody.py engine_py/tests/test_custody_properties.py
+cargo test --manifest-path engine-rs/Cargo.toml --test custody_parity --test custody_tamper --test custody_negative --test custody_properties
+```
+
+The full normative record fields, canonical bytes, enum codes, limits, error
+registry, and verification order are in Section 9 of the engine specification.
+Do not alter the format or its code assignments without introducing a new
+versioned domain tag.
 
 ## Region packs
 

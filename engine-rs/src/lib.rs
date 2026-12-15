@@ -1,11 +1,17 @@
 //! Cross-platform deterministic engine for Fundi disposition passports.
 
+#![forbid(unsafe_code)]
+
+pub mod custody;
 pub mod error;
 pub mod geo;
 pub mod pack;
 pub mod rules;
 pub mod types;
 pub mod value;
+
+#[cfg(target_arch = "wasm32")]
+pub mod custody_wasm;
 
 use serde_json::{json, Value};
 use wasm_bindgen::prelude::*;
@@ -51,7 +57,7 @@ fn run_assessment(input_json: &str) -> Result<crate::types::Passport, EngineErro
     rules::assess(&request, &pack)
 }
 
-fn parse_request(value: &Value) -> Result<AssessRequest, EngineError> {
+pub(crate) fn parse_request(value: &Value) -> Result<AssessRequest, EngineError> {
     let object = value.as_object().ok_or(EngineError::InvalidRequest)?;
     let class_id = object
         .get("class_id")
@@ -116,7 +122,7 @@ fn parse_coordinates(value: &Value) -> Result<Coordinates, EngineError> {
     Ok(Coordinates { lat, lng })
 }
 
-fn parse_pack(value: &Value) -> Result<RegionPack, EngineError> {
+pub(crate) fn parse_pack(value: &Value) -> Result<RegionPack, EngineError> {
     let object = value.as_object().ok_or(EngineError::InvalidPack)?;
     let metadata = parse_pack_metadata(object)?;
     let prices = parse_price_collection(object.get("prices"))?;

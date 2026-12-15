@@ -33,6 +33,7 @@ export function Header({ language, onLanguageChange, online, t }: HeaderProps): 
             <option value="en">English</option><option value="sw">Kiswahili</option>
           </select>
         </label>
+        <a className="verify-link" href="/verify">{t("verifyPassport")}</a>
       </div>
     </header>
   );
@@ -170,13 +171,32 @@ interface ResultPanelProps {
   pack: RegionPack | null;
   language: Language;
   t: Translator;
+  onIssueSigned: () => void;
+  signingBusy: boolean;
+  signingError: string | null;
+  signedPassportText: string | null;
+  signedPassportQr: string | null;
 }
 
-/** Show the generated passport or a clear empty state, plus pack provenance. */
-export function ResultPanel({ passport, pack, language, t }: ResultPanelProps): JSX.Element {
+/** Show the generated passport, its signed QR export, and pack provenance. */
+export function ResultPanel({
+  passport, pack, language, t, onIssueSigned, signingBusy, signingError,
+  signedPassportText, signedPassportQr,
+}: ResultPanelProps): JSX.Element {
   return (
     <div className="result-column">
-      {passport && pack ? <PassportView passport={passport} pack={pack} language={language} /> : (
+      {passport && pack ? (
+        <PassportView
+          passport={passport}
+          pack={pack}
+          language={language}
+          onIssueSigned={onIssueSigned}
+          signingBusy={signingBusy}
+          signingError={signingError}
+          signedPassportText={signedPassportText}
+          signedPassportQr={signedPassportQr}
+        />
+      ) : (
         <section className="empty-result panel">
           <span className="empty-icon">↗</span>
           <span className="eyebrow">02 / {t("dispositionStep")}</span>
@@ -215,6 +235,11 @@ export interface FundiPageProps {
   modelCanvasRef: RefObject<HTMLCanvasElement>;
   busy: boolean;
   passport: Passport | null;
+  onIssueSigned: () => void;
+  signingBusy: boolean;
+  signingError: string | null;
+  signedPassportText: string | null;
+  signedPassportQr: string | null;
   locationAdded: boolean;
   onRegionChange: (region: RegionCode) => void;
   onConditionChange: (condition: Condition) => void;
@@ -256,7 +281,17 @@ export function FundiPage(props: FundiPageProps): JSX.Element {
           onRequestLocation={props.onRequestLocation}
           t={t}
         />
-        <ResultPanel passport={props.passport} pack={props.pack} language={props.language} t={t} />
+        <ResultPanel
+        passport={props.passport}
+        pack={props.pack}
+        language={props.language}
+        t={t}
+        onIssueSigned={props.onIssueSigned}
+        signingBusy={props.signingBusy}
+        signingError={props.signingError}
+        signedPassportText={props.signedPassportText}
+        signedPassportQr={props.signedPassportQr}
+      />
       </section>
       <Footer t={t} />
     </main>

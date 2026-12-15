@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 
 import { probabilityToBasisPoints } from "./preprocess";
-import { ENGINE_TRANSLATION_KEYS, translate } from "./i18n";
+import { CUSTODY_TRANSLATION_KEYS, ENGINE_TRANSLATION_KEYS, translate } from "./i18n";
 
 
 describe("probability conversion", () => {
@@ -23,6 +23,16 @@ describe("probability conversion", () => {
 describe("engine translation coverage", () => {
   it("contains a non-placeholder English and Swahili string for every engine code", () => {
     for (const key of ENGINE_TRANSLATION_KEYS) {
+      expect(translate("en", key)).not.toBe(key);
+      expect(translate("sw", key)).not.toBe(key);
+    }
+  });
+});
+
+
+describe("custody translation coverage", () => {
+  it("contains a non-placeholder English and Swahili string for every verifier label and error", () => {
+    for (const key of CUSTODY_TRANSLATION_KEYS) {
       expect(translate("en", key)).not.toBe(key);
       expect(translate("sw", key)).not.toBe(key);
     }
