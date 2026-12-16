@@ -10,7 +10,7 @@ use crate::types::{AssessRequest, Passport, RegionPack};
 
 use super::{
     decode_message, Assurance, CustodyError, NotRederivedReason, PassportRecord, VerifyOutcome,
-    DIGEST_BYTES, DOMAIN_PREFIX, MAX_ENVELOPE_BYTES, MAX_TEXT_BYTES, MIN_ENVELOPE_BYTES,
+    DIGEST_BYTES, MAX_ENVELOPE_BYTES, MAX_TEXT_BYTES, MIN_ENVELOPE_BYTES,
     PUBLIC_KEY_BYTES, SIGNATURE_BYTES, TEXT_PREFIX,
 };
 

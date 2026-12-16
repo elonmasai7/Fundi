@@ -9,8 +9,8 @@ use crate::types::{
 
 use super::registry::hazard_code;
 use super::{
-    BASIS_POINTS_MAX, CURRENCY_CODE_BYTES, MAX_CLASS_ID_BYTES, MAX_HAZARDS,
-    MAX_VERSION_STRING_BYTES, REGION_CODE_BYTES,
+    BASIS_POINTS_MAX, CURRENCY_CODE_BYTES, DIGEST_BYTES, MAX_CLASS_ID_BYTES,
+    MAX_HAZARDS, MAX_VERSION_STRING_BYTES, PUBLIC_KEY_BYTES, REGION_CODE_BYTES,
 };
 
 /// Identify a format-v1 validation or verification failure.

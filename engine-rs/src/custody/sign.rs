@@ -19,7 +19,7 @@ use super::{
 /// # Errors
 /// Returns `ValueOutOfRange` when the seed length is not exactly 32 bytes.
 /// # Invariants
-/// The local seed copy is zeroized before this function returns.
+/// The local seed copy is zeroized and the signing key is dropped before return.
 pub fn public_key_from_seed(seed: &[u8]) -> Result<PublicKey32, CustodyError> {
     let mut seed_copy: [u8; SEED_BYTES] = seed
         .try_into()
@@ -31,10 +31,10 @@ pub fn public_key_from_seed(seed: &[u8]) -> Result<PublicKey32, CustodyError> {
 
 fn derive_public_key(seed: &[u8; SEED_BYTES]) -> Result<PublicKey32, CustodyError> {
     let mut seed_array = *seed;
-    let mut signing_key = SigningKey::from_bytes(&seed_array);
+    let signing_key = SigningKey::from_bytes(&seed_array);
     seed_array.zeroize();
     let result = PublicKey32::new(signing_key.verifying_key().as_bytes());
-    signing_key.zeroize();
+    drop(signing_key);
     result
 }
 
@@ -47,7 +47,7 @@ fn derive_public_key(seed: &[u8; SEED_BYTES]) -> Result<PublicKey32, CustodyErro
 /// # Errors
 /// Returns a typed custody error for invalid fields, seed length, or envelope size.
 /// # Invariants
-/// Signing is deterministic and all local seed/key copies are zeroized on return.
+/// Signing is deterministic; seed copies are zeroized and `SigningKey` is dropped before return.
 pub fn issue(inputs: RecordInputs, seed: &[u8]) -> Result<String, CustodyError> {
     let mut seed_copy: [u8; SEED_BYTES] = seed
         .try_into()
@@ -65,7 +65,7 @@ fn issue_with_seed_copy(
     let mut signing_key = SigningKey::from_bytes(&seed_array);
     seed_array.zeroize();
     let result = sign_record(inputs, &mut signing_key);
-    signing_key.zeroize();
+    drop(signing_key);
     result
 }
 

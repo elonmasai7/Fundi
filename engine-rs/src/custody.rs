@@ -1,6 +1,6 @@
 //! Canonical format-v1 signed passports, strict verification, and level-2 checks.
 
-use crate::types::ConfidenceBp;
+use crate::types::{ConfidenceBp, Disposition, HazardCode, MinorUnits, ReasonCode};
 
 /// Domain separator included in every signed format-v1 message.
 pub const DOMAIN_TAG: &[u8; 17] = b"fundi.passport.v1";
@@ -51,8 +51,8 @@ pub use record::{
 pub use sign::{issue, public_key_from_seed};
 pub use verify::{decode_text_form, verify, PackBytes, VerifyContext};
 
-pub(super) use record::validate_record;
-pub(super) use registry::{
+use record::validate_record;
+use registry::{
     condition_code, decode_condition, decode_disposition, decode_hazard, decode_reason,
     disposition_code, hazard_code, reason_code,
 };

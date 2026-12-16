@@ -85,7 +85,9 @@ Signed passports use only established cryptographic libraries. Python pins
 `cryptography==46.0.4` for Ed25519 and uses the standard-library `hashlib`
 implementation of SHA-256. Rust pins `ed25519-dalek==2.1.1` for Ed25519 strict
 verification, `sha2==0.10.8` for SHA-256, and `zeroize==1.8.1` for clearing
-seed/key copies. `base64==0.22.1` implements strict Base64URL encoding.
+seed copies. The `ed25519-dalek` `zeroize` feature clears each `SigningKey`
+secret when the key is dropped; the code explicitly drops it before returning.
+`base64==0.22.1` implements strict Base64URL encoding.
 `js-sys` and `serde-wasm-bindgen` provide typed browser boundary conversion.
 The frontend pins `qrcode==1.5.4` for QR rendering and `jsqr==1.4.0` as the
 camera-scan fallback, with their pinned TypeScript definitions. No `rand` or
