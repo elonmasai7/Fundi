@@ -33,7 +33,7 @@ pub const MIN_MESSAGE_BYTES: usize = 111;
 /// Minimum complete envelope size, including its detached signature.
 pub const MIN_ENVELOPE_BYTES: usize = MIN_MESSAGE_BYTES + SIGNATURE_BYTES;
 /// Maximum text-form length before Base64URL decoding.
-pub const MAX_TEXT_BYTES: usize = TEXT_PREFIX.len() + (MAX_ENVELOPE_BYTES * 4 + 2) / 3;
+pub const MAX_TEXT_BYTES: usize = TEXT_PREFIX.len() + (MAX_ENVELOPE_BYTES * 4).div_ceil(3);
 
 const BASIS_POINTS_MAX: u16 = 10_000;
 

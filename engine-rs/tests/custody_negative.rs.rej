@@ -1,0 +1,12 @@
+--- engine-rs/tests/custody_negative.rs
++++ engine-rs/tests/custody_negative.rs
+@@ -141,7 +141,8 @@
+         Err(CustodyError::UnsupportedVersion)
+     );
+ 
+-    let valid_text = vector()["vectors"][0]["text"]
++    let vectors = vector();
++    let valid_text = vectors["vectors"][0]["text"]
+         .as_str()
+         .expect("text");
+     let context = VerifyContext {

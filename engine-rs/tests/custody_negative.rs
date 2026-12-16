@@ -141,7 +141,8 @@ fn rejects_wrong_domain_unsupported_version_and_invalid_text_forms() {
         Err(CustodyError::UnsupportedVersion)
     );
 
-    let valid_text = vector()["vectors"][0]["text"]
+    let vectors = vector();
+    let valid_text = vectors["vectors"][0]["text"]
         .as_str()
         .expect("text");
     let context = VerifyContext {
