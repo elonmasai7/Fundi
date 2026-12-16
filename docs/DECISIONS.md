@@ -125,3 +125,10 @@ fixed dependency/no-custom-crypto rules. This is an unresolved specification
 constraint conflict. The Python verification path must not be represented as
 strict or used for production verification until an approved resolution is
 made. The PWA custody feature therefore remains disabled by default.
+
+### jsQR TypeScript declarations
+
+The frontend uses `jsqr@1.4.0`, which publishes its own TypeScript declaration
+file (`dist/index.d.ts`). Do not add `@types/jsqr`: that separate DefinitelyTyped
+package/version is not published on npm and is unnecessary. The import resolves
+against the declarations shipped with `jsqr`.

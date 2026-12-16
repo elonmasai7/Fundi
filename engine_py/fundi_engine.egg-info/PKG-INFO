@@ -1,0 +1,6 @@
+Metadata-Version: 2.1
+Name: fundi-engine
+Version: 1.0.0
+Summary: Pure Python reference implementation of the Fundi disposition engine
+Requires-Python: <3.14,>=3.11
+Requires-Dist: cryptography==46.0.4
